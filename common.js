@@ -34,39 +34,12 @@
     return '<svg class="tag" viewBox="0 0 60 20" aria-hidden="true"><rect width="60" height="20" rx="1.5" fill="currentColor"/>'
       + '<g stroke="var(--bg)" stroke-width="2.2"><path d="M8 5l7 10M15 5L8 15M26.5 5l7 10M33.5 5l-7 10M45 5l7 10M52 5l-7 10"/></g></svg>';
   };
-  window.WORDMARK = function(){ return 'Amnesia ' + window.TAG(); };
+  window.WORDMARK = function(){ return '<img class="wm" src="assets/logo-wordmark.png" width="1350" height="148" alt="Amnesia XXX">'; };
 
-  // ---- neon sign (redrawn from the Frijo mock-up) ----
-  var n = 0;
+  // ---- neon sign: the exact artwork from the Frijo mock-up (assets/logo-sign.webp) ----
   window.BADGE = function(cls){
-    var a = 'arcT'+(++n), b = 'arcB'+n;
-    return '<svg class="sign '+(cls||'')+'" viewBox="0 0 400 400" role="img" aria-label="Amnesia XXX, Coffeeshop Amsterdam">'
-      + '<defs><path id="'+a+'" d="M 50 200 A 150 150 0 0 1 350 200"/><path id="'+b+'" d="M 29 200 A 171 171 0 0 0 371 200"/></defs><g>'
-      + '<circle class="ring" cx="200" cy="200" r="192" stroke-width="4"/><circle class="ring" cx="200" cy="200" r="180" stroke-width="1.6"/>'
-      + '<circle class="ring" cx="200" cy="200" r="142" stroke-width="3"/><circle class="ring" cx="200" cy="200" r="134" stroke-width="1.6"/>'
-      + '<text font-size="27" letter-spacing="6"><textPath href="#'+a+'" startOffset="50%" text-anchor="middle">COFFEESHOP</textPath></text>'
-      + '<text font-size="27" letter-spacing="6"><textPath href="#'+b+'" startOffset="50%" text-anchor="middle">AMSTERDAM</textPath></text>'
-      + '<path class="ring" d="M 33 200 l 6 -8 l 6 8 l -6 8 z M 355 200 l 6 -8 l 6 8 l -6 8 z" stroke-width="2.2"/>'
-      + '<text class="lock" x="200" y="214" font-size="40" text-anchor="middle"><tspan>AMNESIA</tspan><tspan class="xs" dx="9" dy="-3" font-size="20" letter-spacing="2" style="font-family:system-ui,sans-serif;font-weight:600">xxx</tspan></text>'
-      + '</g></svg>';
+    return '<img class="sign '+(cls||'')+'" src="assets/logo-sign.webp" width="692" height="692" alt="Amnesia XXX, Coffeeshop Amsterdam">';
   };
-
-  // ---- keep the AMNESIA xxx lock-up centred and inside the inner ring, whatever font is used ----
-  function fitSigns(){
-    [].forEach.call(document.querySelectorAll('.sign text.lock'), function(t){
-      t.setAttribute('font-size', 40);
-      t.querySelector('.xs').setAttribute('font-size', 20);
-      var len = t.getComputedTextLength();
-      if (!len) return;
-      var f = Math.min(48, 40 * 214 / len);
-      t.setAttribute('font-size', f);
-      t.querySelector('.xs').setAttribute('font-size', f / 2);
-      t.setAttribute('y', 200 + f * 0.36);
-    });
-  }
-  window.fitSigns = fitSigns;
-  window.addEventListener('load', fitSigns);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitSigns);
 
   // ---- wallpaper swirl mask ----
   (function(){

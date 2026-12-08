@@ -17,8 +17,8 @@ h1,h2,h3{font-family:var(--display);font-weight:500}
 
 /* pinned photo that changes with the section you are reading */
 .stage{position:sticky;top:0;height:100vh;overflow:hidden;background:var(--bg-2)}
-.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease}
-.stage img.on{opacity:1}
+.stage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease}
+.stage>img.on{opacity:1}
 .stage::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(12,10,7,.7),transparent 26%,transparent 70%,rgba(12,10,7,.8))}
 .stage .mk{position:absolute;left:clamp(1.5rem,3vw,2.6rem);top:1.7rem;z-index:2;font:600 2.1rem/1 var(--display);letter-spacing:.09em;text-decoration:none}
 .stage .cap{position:absolute;left:clamp(1.5rem,3vw,2.6rem);bottom:1.7rem;z-index:2;font-size:.9rem;max-width:20rem;color:var(--ink)}
@@ -144,7 +144,7 @@ var acc = document.getElementById('acc'), html = '';
 acc.innerHTML = html;
 
 // pinned photo follows the section in view (desktop only)
-var imgs = [].slice.call(document.querySelectorAll('.stage img')), cap = document.getElementById('cap');
+var imgs = [].slice.call(document.querySelectorAll('.stage>img')), cap = document.getElementById('cap');
 var io = new IntersectionObserver(function(es){
   es.forEach(function(e){
     if (!e.isIntersecting || matchMedia('(max-width:900px)').matches) return;
