@@ -47,10 +47,26 @@
       + '<text font-size="27" letter-spacing="6"><textPath href="#'+a+'" startOffset="50%" text-anchor="middle">COFFEESHOP</textPath></text>'
       + '<text font-size="27" letter-spacing="6"><textPath href="#'+b+'" startOffset="50%" text-anchor="middle">AMSTERDAM</textPath></text>'
       + '<path class="ring" d="M 33 200 l 6 -8 l 6 8 l -6 8 z M 355 200 l 6 -8 l 6 8 l -6 8 z" stroke-width="2.2"/>'
-      + '<text x="176" y="214" font-size="41" text-anchor="middle" letter-spacing="1">AMNESIA</text>'
-      + '<text x="320" y="212" font-size="21" text-anchor="middle" letter-spacing="3" style="font-family:system-ui,sans-serif;font-weight:600">xxx</text>'
+      + '<text class="lock" x="200" y="214" font-size="40" text-anchor="middle"><tspan>AMNESIA</tspan><tspan class="xs" dx="9" dy="-3" font-size="20" letter-spacing="2" style="font-family:system-ui,sans-serif;font-weight:600">xxx</tspan></text>'
       + '</g></svg>';
   };
+
+  // ---- keep the AMNESIA xxx lock-up centred and inside the inner ring, whatever font is used ----
+  function fitSigns(){
+    [].forEach.call(document.querySelectorAll('.sign text.lock'), function(t){
+      t.setAttribute('font-size', 40);
+      t.querySelector('.xs').setAttribute('font-size', 20);
+      var len = t.getComputedTextLength();
+      if (!len) return;
+      var f = Math.min(48, 40 * 214 / len);
+      t.setAttribute('font-size', f);
+      t.querySelector('.xs').setAttribute('font-size', f / 2);
+      t.setAttribute('y', 200 + f * 0.36);
+    });
+  }
+  window.fitSigns = fitSigns;
+  window.addEventListener('load', fitSigns);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitSigns);
 
   // ---- wallpaper swirl mask ----
   (function(){
