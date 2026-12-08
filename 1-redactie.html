@@ -109,7 +109,7 @@ details[open] .ic::after{transform:rotate(0)}
 
     <section class="menu" id="menu" data-photo="2" data-cap="The counter, with the full shop menu on the screen.">
       <h2>Drinks &amp; bites</h2>
-      <p class="sub">Coffee, cold drinks and toasted sandwiches. Open a section to see the prices.</p>
+      <p class="sub">Coffee, cold drinks and toasted sandwiches.</p>
       <div class="acc" id="acc"></div>
     </section>
 
@@ -146,7 +146,7 @@ var acc = document.getElementById('acc'), html = '';
       }) + '</ul>';
     });
   }
-  html += '<details'+(idx===0?' open':'')+'><summary>'+m.title+'<span class="ic" aria-hidden="true"></span></summary><div class="panel">'+body+'</div></details>';
+  html += '<details open><summary>'+m.title+'<span class="ic" aria-hidden="true"></span></summary><div class="panel">'+body+'</div></details>';
 });
 acc.innerHTML = html;
 
