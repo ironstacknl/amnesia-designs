@@ -1,0 +1,47 @@
+/* Shared by all five designs: the Noir Gold palette and a few brand pieces */
+:root{
+  --bg:#0C0A07; --bg-2:#14100B; --bg-3:#1B150E;
+  --ink:#F4ECDD; --dim:#B9AD98;
+  --a1:#C9A24A; --a2:#F0A04B; --on-a1:#140F07;
+  --line:color-mix(in srgb,var(--a1) 38%,transparent);
+  --neon:color-mix(in srgb,var(--a2) 22%,#fff);
+  --pad:clamp(1.25rem,5vw,4.5rem);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3,h4,p,ul,dl,dd,figure{margin:0;padding:0}
+ul{list-style:none}
+:focus-visible{outline:2px solid var(--a2);outline-offset:3px;border-radius:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* wallpaper swirl (mask is set from common.js) */
+.swirl{position:relative;isolation:isolate}
+.swirl::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--a1);opacity:.09;
+  -webkit-mask-image:var(--swirl);mask-image:var(--swirl);-webkit-mask-size:210px 210px;mask-size:210px 210px}
+.swirl.fixed::before{position:fixed}
+
+/* the lit XXX */
+.xxx{width:auto;overflow:visible;display:block}
+.xxx .x line{stroke:var(--neon);stroke-width:7;stroke-linecap:butt}
+.xxx .x{filter:drop-shadow(0 0 5px var(--a2)) drop-shadow(0 0 16px color-mix(in srgb,var(--a2) 80%,transparent))}
+
+/* logo tag and neon sign */
+.tag{height:.62em;width:auto;color:var(--a1);display:inline-block;vertical-align:baseline}
+.sign{width:100%;height:auto;overflow:visible}
+.sign .ring{fill:none;stroke:var(--neon)}
+.sign text{fill:var(--neon);font-family:var(--display)}
+.sign g{filter:drop-shadow(0 0 4px var(--a2)) drop-shadow(0 0 14px color-mix(in srgb,var(--a2) 75%,transparent))}
+.sign.flat g{filter:none}
+
+/* link back to the overview (review aid, hidden with ?clean) */
+.alld{position:fixed;left:.8rem;bottom:.8rem;z-index:90;background:rgba(10,9,8,.9);color:#f3efe6;border:1px solid rgba(255,255,255,.28);
+  border-radius:99px;padding:.5rem .95rem;font:500 .8rem/1 system-ui,sans-serif;text-decoration:none;backdrop-filter:blur(8px)}
+.alld:hover{background:#000;border-color:#fff}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation:none!important;transition:none!important}
+}

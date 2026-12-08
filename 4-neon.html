@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amnesia XXX | Design 4, Neon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+:root{--display:'Syne','Segoe UI',sans-serif;--body:'Manrope',system-ui,sans-serif;--glow:color-mix(in srgb,var(--a2) 55%,transparent)}
+body{font:400 1.06rem/1.65 var(--body)}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.02;letter-spacing:-.015em}
+.wrap{max-width:1280px;margin-inline:auto;padding-inline:var(--pad)}
+
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid color-mix(in srgb,var(--a2) 22%,transparent)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4.4rem}
+.mk{white-space:nowrap;font:700 1.65rem/1 var(--display);text-decoration:none;letter-spacing:-.01em}
+.top nav{display:flex;align-items:center;gap:.4rem;font-weight:500;font-size:.98rem}
+.top nav a{white-space:nowrap;text-decoration:none;padding:.6rem 1rem;border-radius:99px;transition:background-color .2s,color .2s}
+.top nav a:hover{background:color-mix(in srgb,var(--a2) 14%,transparent);color:var(--a2)}
+.age{border:1px solid var(--a2);color:var(--a2);border-radius:99px;padding:.15rem .7rem;font-size:.85rem;font-weight:600}
+
+/* hero: headline and the neon sign, which switches on once */
+.hero{position:relative;overflow:hidden;padding-block:clamp(2.5rem,6vw,5rem) clamp(3rem,7vw,6rem)}
+.hero::before{content:"";position:absolute;right:-8%;top:50%;width:62rem;max-width:90vw;aspect-ratio:1;transform:translateY(-50%);
+  background:radial-gradient(circle,rgba(240,160,75,.17),transparent 62%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(1.5rem,5vw,5rem);align-items:center}
+.hero h1{font-size:clamp(2.7rem,5.4vw,5.2rem);font-weight:800;max-width:11ch}
+.hero p{margin-top:1.6rem;max-width:30rem;font-size:1.18rem;color:var(--dim)}
+.cta{margin-top:2rem;display:flex;gap:.8rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:3.1rem;padding:.6rem 1.6rem;border-radius:99px;font-weight:600;text-decoration:none;border:1px solid var(--a2);transition:background-color .2s,color .2s,box-shadow .2s}
+.btn.solid{background:var(--a2);color:var(--on-a1)}
+.btn.solid:hover{box-shadow:0 0 22px var(--glow)}
+.btn.ghost{color:var(--a2)}
+.btn.ghost:hover{background:color-mix(in srgb,var(--a2) 16%,transparent)}
+.seal{width:min(100%,29rem);justify-self:center}
+.seal .sign g{animation:on 1.7s steps(1,end) both}
+@keyframes on{0%{opacity:.06}12%{opacity:.8}18%{opacity:.12}30%{opacity:.9}36%{opacity:.25}52%{opacity:1}58%{opacity:.5}100%{opacity:1}}
+
+.strip{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:clamp(.6rem,1.6vw,1.2rem)}
+.strip figure{overflow:hidden;border-radius:6px;border:1px solid color-mix(in srgb,var(--a2) 40%,transparent);box-shadow:0 0 36px rgba(240,160,75,.1)}
+.strip img{width:100%;height:clamp(11rem,26vw,22rem);object-fit:cover}
+
+.menu{padding-block:clamp(4.5rem,9vw,8rem)}
+.menu h2{font-size:clamp(2.6rem,5.6vw,4.8rem)}
+.menu .sub{margin-top:1rem;color:var(--dim);max-width:26rem}
+.mgrid{margin-top:clamp(2rem,4vw,3.4rem);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(1.6rem,5vw,5rem);align-items:start}
+[role=tablist]{display:flex;flex-direction:column;gap:.2rem}
+[role=tab]{position:relative;text-align:left;background:none;border:0;color:var(--dim);cursor:pointer;font:700 clamp(1.5rem,2.5vw,2.1rem)/1.15 var(--display);letter-spacing:-.01em;padding:.85rem 0 .85rem 1.5rem;transition:color .2s}
+[role=tab]::before{content:"";position:absolute;left:0;top:.7rem;bottom:.7rem;width:3px;border-radius:3px;background:color-mix(in srgb,var(--ink) 18%,transparent);transition:background-color .25s,box-shadow .25s}
+[role=tab]:hover{color:var(--ink)}
+[role=tab][aria-selected="true"]{color:var(--a2);text-shadow:0 0 14px var(--glow)}
+[role=tab][aria-selected="true"]::before{background:var(--a2);box-shadow:0 0 12px var(--a2)}
+.aside-photo{margin-top:1.6rem;border-radius:6px;overflow:hidden;border:1px solid color-mix(in srgb,var(--a2) 35%,transparent)}
+.aside-photo img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 40%}
+[role=tabpanel]{border:1px solid color-mix(in srgb,var(--a2) 48%,transparent);border-radius:8px;padding:clamp(1.3rem,3vw,2.4rem);background:var(--bg-2);box-shadow:0 0 40px rgba(240,160,75,.08),inset 0 0 30px rgba(240,160,75,.04)}
+[role=tabpanel] h3{font-size:clamp(1.8rem,3vw,2.4rem);color:var(--ink)}
+[role=tabpanel] h4{font:600 .98rem var(--body);color:var(--a2);margin:1.5rem 0 .2rem}
+[role=tabpanel] ul{margin-top:.8rem}
+[role=tabpanel] h4+ul{margin-top:0}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.62rem 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
+.row span:last-child{font-weight:600;color:var(--a1);font-variant-numeric:tabular-nums;white-space:nowrap}
+.row.add{color:var(--dim);font-size:.96rem}
+.row.add span:last-child{color:var(--dim);font-weight:500}
+.shake .price{font:800 3.4rem/1 var(--display);color:var(--a1);margin-top:1.2rem}
+.shake p{margin-top:.7rem;color:var(--dim)}
+.menu .fine{margin-top:2rem;color:var(--dim);font-size:.96rem}
+
+.visit{padding-block:clamp(3.5rem,8vw,6.5rem);background:var(--bg-2)}
+.visit .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(2rem,6vw,6rem);align-items:center}
+.visit h2{font-size:clamp(2.6rem,5.6vw,4.8rem)}
+.visit dl{margin-top:2rem;display:grid;grid-template-columns:max-content 1fr;gap:1rem 2rem;max-width:32rem}
+.visit dt{font-weight:600;color:var(--a2)}
+.tbc{color:var(--dim);border-bottom:1px dashed color-mix(in srgb,var(--a2) 45%,transparent)}
+.lit{justify-self:center;display:flex;align-items:center;gap:1.8rem}
+.lit .xxx{height:min(40vh,15rem)}
+.lit p{max-width:9rem;color:var(--dim);font-size:.96rem}
+.foot{padding:1.6rem var(--pad);color:var(--dim);font-size:.9rem;border-top:1px solid color-mix(in srgb,var(--a2) 22%,transparent)}
+
+@media (max-width:900px){
+  .hero .wrap,.visit .wrap{grid-template-columns:1fr}
+  .seal{width:min(100%,22rem);order:-1;justify-self:start}
+  .mgrid{grid-template-columns:minmax(0,1fr)}
+  .mgrid>div{min-width:0}
+  [role=tablist]{flex-direction:row;overflow-x:auto;gap:.5rem;padding-bottom:.4rem;scrollbar-width:none}
+  [role=tablist]::-webkit-scrollbar{display:none}
+  [role=tab]{flex:none;font-size:1.05rem;padding:.7rem 1.1rem;border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);border-radius:99px;font-family:var(--body);font-weight:600;white-space:nowrap}
+  [role=tab]::before{display:none}
+  [role=tab][aria-selected="true"]{border-color:var(--a2);background:color-mix(in srgb,var(--a2) 14%,transparent);text-shadow:none}
+  .aside-photo{display:none}
+}
+@media (max-width:640px){
+  .top nav a.opt{display:none}
+  .mk{font-size:1.4rem}
+  .top nav a{padding:.6rem .7rem}
+  .strip{grid-template-columns:1fr 1fr}.strip figure:first-child{grid-column:1/-1}
+  .visit dl{grid-template-columns:1fr;gap:.2rem}.visit dd{margin-bottom:.8rem}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="mk" href="#top" id="mk" aria-label="Amnesia XXX"></a>
+    <nav aria-label="Main"><a class="opt" href="#room">The room</a><a href="#menu">Drinks &amp; bites</a><a href="#visit">Visit</a><span class="age">18+</span></nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Lose track of time.</h1>
+        <p>Amnesia is a coffeeshop in Amsterdam. Fresh coffee, homemade lemonades and a lounge where nobody is checking the clock.</p>
+        <div class="cta"><a class="btn solid" href="#menu">See drinks &amp; bites</a><a class="btn ghost" href="#visit">Plan your visit</a></div>
+      </div>
+      <div class="seal" id="seal"></div>
+    </div>
+  </section>
+
+  <div class="wrap" id="room">
+    <div class="strip">
+      <figure><img src="assets/lounge.jpg" alt="The lounge with banquettes and swirling wallpaper" width="1282" height="985" style="object-position:30% 55%"></figure>
+      <figure><img src="assets/bar-portrait.jpg" alt="The bar front with the lit XXX" width="1123" height="2000" loading="lazy" style="object-position:40% 58%"></figure>
+      <figure><img src="assets/counter.jpg" alt="The counter and menu screen" width="924" height="1260" loading="lazy" style="object-position:55% 40%"></figure>
+    </div>
+  </div>
+
+  <section class="menu wrap" id="menu">
+    <h2>Drinks &amp; bites</h2>
+    <p class="sub">Pick a category. Coffee, cold drinks and toasted sandwiches, all made at the bar.</p>
+    <div class="mgrid">
+      <div>
+        <div role="tablist" aria-label="Menu categories" aria-orientation="vertical" id="tabs"></div>
+        <figure class="aside-photo"><img src="assets/bar-wide.jpg" alt="The bar with its lit XXX panels" width="1282" height="974" loading="lazy"></figure>
+      </div>
+      <div id="panels"></div>
+    </div>
+    <p class="fine">The full shop menu is on the screens behind the counter. Entry from 18.</p>
+  </section>
+
+  <section class="visit" id="visit">
+    <div class="wrap">
+      <div>
+        <h2>Visit Amnesia</h2>
+        <dl>
+          <dt>Address</dt><dd><span class="tbc">Street and number to be added, Amsterdam</span></dd>
+          <dt>Hours</dt><dd><span class="tbc">Opening hours to be added</span></dd>
+          <dt>Instagram</dt><dd><span class="tbc">Handle to be added</span></dd>
+          <dt>House rules</dt><dd>Entry from 18. Bring a valid ID.</dd>
+        </dl>
+      </div>
+      <div class="lit" id="lit"></div>
+    </div>
+  </section>
+</main>
+<p class="foot">Amnesia XXX, coffeeshop in Amsterdam. Design concept for review.</p>
+
+<script src="common.js"></script>
+<script>
+document.getElementById('mk').innerHTML = WORDMARK();
+document.getElementById('seal').innerHTML = BADGE();
+document.getElementById('lit').innerHTML = XXX() + '<p>The lit crosses on the front of the bar.</p>';
+
+// vertical tabs: one category at a time
+var order = [['coffee','Coffee and tea'],['soft','Soft drinks & juices'],['lemon','Lemonades & iced teas'],['shakes','Milkshakes'],['snacks','Snacks & food']];
+var tabs = document.getElementById('tabs'), panels = document.getElementById('panels'), th = '', ph = '';
+order.forEach(function(o, i){
+  var m = MENU[o[0]], body = '';
+  if (o[0] === 'shakes') {
+    body = '<div class="shake"><p class="price">'+fmt(m.price)+'</p><p>'+m.flavours.join(', ')+'.</p><p>Add whipped cream for '+fmt(m.add)+'.</p></div>';
+  } else {
+    m.groups.forEach(function(g){
+      if (g.h) body += '<h4>'+g.h+'</h4>';
+      body += '<ul>' + rowsHTML(g.items, function(n,p,c){ return '<li class="row '+(c||'')+'"><span>'+n+'</span><span>'+fmt(p)+'</span></li>'; }) + '</ul>';
+    });
+  }
+  th += '<button type="button" role="tab" id="t-'+o[0]+'" aria-controls="p-'+o[0]+'" aria-selected="'+(i===0)+'" tabindex="'+(i===0?0:-1)+'">'+o[1]+'</button>';
+  ph += '<div role="tabpanel" id="p-'+o[0]+'" aria-labelledby="t-'+o[0]+'"'+(i===0?'':' hidden')+'><h3>'+m.title+'</h3>'+body+'</div>';
+});
+tabs.innerHTML = th; panels.innerHTML = ph;
+var tb = [].slice.call(tabs.children);
+function pick(i, focus){
+  tb.forEach(function(b, n){
+    var on = n === i;
+    b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1;
+    document.getElementById(b.getAttribute('aria-controls')).hidden = !on;
+  });
+  if (focus) tb[i].focus();
+}
+tb.forEach(function(b, i){ b.addEventListener('click', function(){ pick(i); }); });
+tabs.addEventListener('keydown', function(e){
+  var i = tb.indexOf(document.activeElement), k = e.key, n = null;
+  if (k==='ArrowDown'||k==='ArrowRight') n = (i+1)%tb.length;
+  else if (k==='ArrowUp'||k==='ArrowLeft') n = (i-1+tb.length)%tb.length;
+  else if (k==='Home') n = 0; else if (k==='End') n = tb.length-1;
+  if (n !== null){ pick(n, true); e.preventDefault(); }
+});
+</script>
+</body>
+</html>

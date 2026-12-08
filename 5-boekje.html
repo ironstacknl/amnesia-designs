@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amnesia XXX | Design 5, Booklet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+:root{--display:'Gloock',Georgia,serif;--body:'Figtree',system-ui,sans-serif;
+  --paper:#F5EEDC;--paper-ink:#2A1F0C;--paper-gold:#7A5A12;--paper-rule:#B8913A}
+body{font:400 1.06rem/1.65 var(--body)}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.05}
+.wrap{max-width:1280px;margin-inline:auto;padding-inline:var(--pad)}
+
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4.3rem}
+.mk{white-space:nowrap;font:400 1.75rem/1 var(--display);text-decoration:none;letter-spacing:.01em}
+.top nav{display:flex;align-items:center;gap:clamp(.8rem,2.4vw,2rem);font-weight:500;font-size:.98rem}
+.top nav a{white-space:nowrap;text-decoration:none;padding:.6rem 0}
+.top nav a:hover{color:var(--a1)}
+.top nav a.pill{background:var(--a1);color:var(--on-a1);padding:.55rem 1.3rem;border-radius:2px;font-weight:600;transition:background-color .2s}
+.top nav a.pill:hover{background:var(--a2);color:var(--on-a1)}
+.age{border:1px solid var(--a1);color:var(--a1);border-radius:99px;padding:.1rem .65rem;font-size:.85rem}
+
+/* hero: full-bleed room photo, headline on the photo, a closed booklet cover resting on it */
+.hero{position:relative;margin-bottom:clamp(4rem,6vw,5.5rem)}
+.hero-media{position:absolute;inset:0;overflow:hidden;background:var(--bg-2)}
+.hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.hero-media::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(12,10,7,.9) 0%,rgba(12,10,7,.62) 42%,rgba(12,10,7,.12) 75%),
+             linear-gradient(0deg,rgba(12,10,7,.75) 0%,transparent 40%)}
+.hero .wrap{position:relative;min-height:clamp(34rem,50vw,44rem);display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;padding-bottom:clamp(2rem,4vw,3.4rem)}
+.hero h1{font-size:clamp(2.9rem,6.6vw,6.2rem);max-width:10ch;text-shadow:0 2px 30px rgba(0,0,0,.5)}
+.cover{flex:none;width:min(21rem,38%);margin-bottom:clamp(-5rem,-5vw,-3.5rem);transform:rotate(1.6deg);
+  background:linear-gradient(90deg,#E6DABB,var(--paper) 9%,var(--paper));color:var(--paper-ink);border-radius:2px 4px 4px 2px;
+  padding:1rem;box-shadow:0 30px 50px -18px rgba(0,0,0,.9),0 0 0 1px rgba(0,0,0,.25)}
+.cover .in{border:1px solid var(--paper-rule);outline:1px solid var(--paper-rule);outline-offset:-5px;padding:1.5rem 1.3rem 1.4rem;text-align:center;display:flex;flex-direction:column;align-items:center;gap:.9rem}
+.cover .tag{color:var(--paper-gold);height:.8rem}
+.cover h2{font-size:clamp(1.9rem,2.6vw,2.3rem);color:#1A1307}
+.cover p{font-size:.98rem;line-height:1.5;color:#4a3c20}
+.cover a{display:inline-flex;align-items:center;min-height:2.9rem;padding:.5rem 1.4rem;background:#1A1307;color:var(--paper);font-weight:600;text-decoration:none;border-radius:2px;transition:background-color .2s}
+.cover a:hover{background:#000}
+
+.inside{padding-block:clamp(4rem,9vw,8rem)}
+.inside .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:center}
+.inside .ph{grid-column:1/9;grid-row:1;border-radius:3px;overflow:hidden}
+.inside .ph img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.inside .tx{grid-column:8/13;grid-row:1;position:relative;z-index:2;background:var(--bg-2);border:1px solid var(--line);padding:clamp(1.6rem,3vw,2.8rem);margin-top:7rem}
+.inside h2{font-size:clamp(2.3rem,4.2vw,3.6rem)}
+.inside p{margin-top:1.2rem;color:var(--dim)}
+
+.menu{padding-block:0 clamp(4rem,9vw,8rem)}
+.menu h2{font-size:clamp(2.6rem,5.4vw,4.6rem)}
+.menu .sub{margin-top:1rem;color:var(--dim);max-width:30rem}
+.books{margin-top:clamp(2rem,4vw,3.4rem);display:grid;gap:clamp(1.6rem,3vw,2.6rem)}
+
+/* the menu as an opened booklet on paper */
+.spread{position:relative;display:grid;grid-template-columns:1fr 1fr;max-width:66rem;width:100%;margin-inline:auto;border-radius:3px;
+  background:linear-gradient(90deg,#EADFC4,var(--paper) 14%,var(--paper) 86%,#EADFC4);box-shadow:0 34px 60px -26px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.06)}
+.spread::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:7rem;transform:translateX(-50%);pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(70,45,10,.2) 46%,rgba(70,45,10,.3) 50%,rgba(70,45,10,.2) 54%,transparent)}
+.page{position:relative;padding:clamp(1.6rem,3.8vw,3.2rem) clamp(1.3rem,3.6vw,3.2rem) clamp(2.6rem,4vw,3.6rem);color:var(--paper-ink)}
+.page .cat+.cat{margin-top:2.4rem}
+.page h3{font-size:clamp(1.7rem,2.6vw,2.2rem);color:#1A1307;padding-bottom:.6rem;border-bottom:2px solid var(--paper-rule)}
+.page h4{font:700 .95rem var(--body);color:var(--paper-gold);margin:1.2rem 0 .1rem}
+.page li{display:flex;align-items:baseline;gap:.6rem;padding:.36rem 0;line-height:1.35}
+.page li::after{content:"";order:1;flex:1;border-bottom:1px dotted rgba(42,31,12,.4);transform:translateY(-.25em);min-width:.5rem}
+.page li span:last-child{order:2;font-weight:700;color:var(--paper-gold);font-variant-numeric:tabular-nums}
+.page li.add{color:#5a4a2a;font-size:.95rem}
+.page li.add span:last-child{font-weight:500}
+.page .price{font:400 2.6rem/1 var(--display);color:var(--paper-gold);margin-top:1rem}
+.page .txt{margin-top:.6rem;color:#4a3c20}
+.page .foot-tag{position:absolute;left:0;right:0;bottom:1.1rem;text-align:center;font-size:.9rem}
+.page .foot-tag .tag{color:var(--paper-gold);height:.7rem;opacity:.85}
+.page .info{margin-top:2.2rem;padding-top:1.1rem;border-top:1px solid rgba(42,31,12,.25);color:#4a3c20;font-size:.96rem}
+
+.visit{background:var(--bg-2);padding-block:clamp(3.5rem,8vw,6.5rem)}
+.visit .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,6vw,6rem);align-items:center}
+.visit h2{font-size:clamp(2.6rem,5.4vw,4.6rem)}
+.visit dl{margin-top:2rem;display:grid;grid-template-columns:max-content 1fr;gap:1rem 2rem;max-width:32rem}
+.visit dt{font-weight:600;color:var(--a1)}
+.tbc{color:var(--dim);border-bottom:1px dashed var(--line)}
+.visit .pic{position:relative;border-radius:3px;overflow:hidden;border:1px solid var(--line)}
+.visit .pic img{width:100%;aspect-ratio:4/3.4;object-fit:cover;object-position:50% 40%}
+.visit .pic .seal{position:absolute;right:1rem;bottom:1rem;width:7.5rem;background:rgba(12,10,7,.78);border-radius:50%;padding:.3rem}
+.foot{padding:1.6rem var(--pad);color:var(--dim);font-size:.9rem}
+
+@media (max-width:900px){
+  .hero{margin-bottom:0}
+  .hero .wrap{flex-direction:column;align-items:stretch;justify-content:flex-end;min-height:0;padding-top:clamp(14rem,48vw,22rem)}
+  .hero h1{max-width:none}
+  .cover{width:100%;max-width:26rem;margin:.6rem 0 -2.5rem;transform:none}
+  .hero-media::after{background:linear-gradient(0deg,rgba(12,10,7,.92) 0%,rgba(12,10,7,.55) 55%,rgba(12,10,7,.1) 100%)}
+  .inside .ph{grid-column:1/-1}
+  .inside .tx{grid-column:1/-1;grid-row:2;margin:-3rem 1rem 0}
+  .spread{grid-template-columns:1fr}
+  .spread::after{display:none}
+  .page+.page{border-top:1px solid rgba(42,31,12,.25)}
+  .visit .wrap{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .top nav a.opt{display:none}
+  .mk{font-size:1.45rem}
+  .top nav a.pill{padding:.5rem .9rem}
+  .age{display:none}
+  .visit dl{grid-template-columns:1fr;gap:.2rem}.visit dd{margin-bottom:.8rem}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="mk" href="#top" id="mk" aria-label="Amnesia XXX"></a>
+    <nav aria-label="Main"><a class="opt" href="#room">The room</a><a class="opt" href="#visit">Visit</a><a class="pill" href="#menu">Drinks &amp; bites</a><span class="age">18+</span></nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-media"><img src="assets/lounge.jpg" alt="The lounge with banquettes, swirling wallpaper and the bar with its lit XXX" width="1282" height="985"></div>
+    <div class="wrap">
+      <h1>Come in.<br>Sit down.<br>Stay a while.</h1>
+      <div class="cover">
+        <div class="in">
+          <div id="ctag"></div>
+          <h2>Drinks &amp; bites</h2>
+          <p>Amnesia is a coffeeshop in Amsterdam, with fresh coffee, homemade lemonades and toasted sandwiches.</p>
+          <a href="#menu">Open the menu</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="inside" id="room">
+    <div class="wrap">
+      <div class="grid">
+        <div class="ph"><img src="assets/bar-wide.jpg" alt="The Amnesia bar with its lit XXX panels and gold mosaic wall" width="1282" height="974" loading="lazy"></div>
+        <div class="tx">
+          <h2>A lounge made for staying</h2>
+          <p>Swirling wallpaper, a gold mosaic wall behind the bar and banquettes you sink into. Take a stool at the counter, or settle in at a table with friends.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="menu wrap" id="menu">
+    <h2>Drinks &amp; bites</h2>
+    <p class="sub">The menu, as a booklet. Coffee, cold drinks and toasted sandwiches. Prices in euros.</p>
+    <div class="books" id="books"></div>
+  </section>
+
+  <section class="visit" id="visit">
+    <div class="wrap">
+      <div>
+        <h2>Visit Amnesia</h2>
+        <dl>
+          <dt>Address</dt><dd><span class="tbc">Street and number to be added, Amsterdam</span></dd>
+          <dt>Hours</dt><dd><span class="tbc">Opening hours to be added</span></dd>
+          <dt>Instagram</dt><dd><span class="tbc">Handle to be added</span></dd>
+          <dt>House rules</dt><dd>Entry from 18. Bring a valid ID.</dd>
+        </dl>
+      </div>
+      <div class="pic"><img src="assets/counter.jpg" alt="The counter and menu screen" width="924" height="1260" loading="lazy"><div class="seal" id="seal"></div></div>
+    </div>
+  </section>
+</main>
+<p class="foot">Amnesia XXX, coffeeshop in Amsterdam. Design concept for review.</p>
+
+<script src="common.js"></script>
+<script>
+document.getElementById('mk').innerHTML = WORDMARK();
+document.getElementById('seal').innerHTML = BADGE('flat');
+document.getElementById('ctag').innerHTML = TAG();
+
+function cat(k){
+  var m = MENU[k], body = '';
+  if (k === 'shakes') {
+    body = '<p class="price">'+fmt(m.price)+'</p><p class="txt">'+m.flavours.join(', ')+'.</p><p class="txt">Add whipped cream for '+fmt(m.add)+'.</p>';
+  } else {
+    m.groups.forEach(function(g){
+      if (g.h) body += '<h4>'+g.h+'</h4>';
+      body += '<ul>' + rowsHTML(g.items, function(n,p,c){ return '<li class="'+(c||'')+'"><span>'+n+'</span><span>'+fmt(p)+'</span></li>'; }) + '</ul>';
+    });
+  }
+  return '<div class="cat"><h3>'+m.title+'</h3>'+body+'</div>';
+}
+function page(inner, extra){ return '<div class="page">'+inner+(extra||'')+'<div class="foot-tag">'+TAG()+'</div></div>'; }
+var info = '<p class="info">The full shop menu is on the screens behind the counter. Entry from 18.</p>';
+document.getElementById('books').innerHTML =
+  '<div class="spread">'+ page(cat('coffee')) + page(cat('soft')) +'</div>'+
+  '<div class="spread">'+ page(cat('lemon')+cat('shakes')) + page(cat('snacks'), info) +'</div>';
+</script>
+</body>
+</html>

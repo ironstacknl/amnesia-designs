@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amnesia XXX | Design 3, Deco</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poiret+One&family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+:root{--display:'Poiret One','Josefin Sans',sans-serif;--body:'Josefin Sans',system-ui,sans-serif}
+body{font:400 1.1rem/1.7 var(--body);text-align:center}
+h1,h2,h3{font-family:var(--display);font-weight:400;-webkit-text-stroke:.6px currentColor;line-height:1.08}
+
+/* deco pieces: a diamond divider and a double frame with diamond corners */
+.orn{display:flex;align-items:center;justify-content:center;gap:.9rem;color:var(--a1);margin:1.3rem auto}
+.orn::before,.orn::after{content:"";height:1px;width:min(22vw,10rem)}
+.orn::before{background:linear-gradient(90deg,transparent,var(--a1))}
+.orn::after{background:linear-gradient(270deg,transparent,var(--a1))}
+.orn i{width:9px;height:9px;background:var(--a1);transform:rotate(45deg);flex:none}
+.frame{position:relative;border:1px solid var(--a1);box-shadow:inset 0 0 0 7px var(--bg),inset 0 0 0 8px color-mix(in srgb,var(--a1) 45%,transparent)}
+.frame .c{position:absolute;width:11px;height:11px;background:var(--a1);transform:rotate(45deg)}
+.c.a{left:-6px;top:-6px}.c.b{right:-6px;top:-6px}.c.c{left:-6px;bottom:-6px}.c.d{right:-6px;bottom:-6px}
+
+.hdr{padding:1.7rem var(--pad) 0}
+.mk{white-space:nowrap;display:inline-block;font:400 clamp(2rem,4.5vw,2.8rem)/1 var(--display);letter-spacing:.2em;text-decoration:none;-webkit-text-stroke:.7px currentColor}
+.hdr nav{display:flex;flex-wrap:wrap;justify-content:center;margin-top:.5rem;font-weight:400;font-size:1rem;letter-spacing:.04em}
+.hdr nav a{white-space:nowrap;text-decoration:none;padding:.75rem 1.2rem;position:relative;transition:color .2s}
+.hdr nav a:hover{color:var(--a1)}
+.hdr nav a:not(:last-child)::after{content:"";position:absolute;right:-3px;top:50%;width:5px;height:5px;margin-top:-2.5px;background:var(--a1);transform:rotate(45deg)}
+.age{color:var(--a1)}
+
+.hero{padding:2rem var(--pad) clamp(4rem,8vw,7rem)}
+.hero .frame{max-width:62rem;margin:0 auto;padding:clamp(2.2rem,5vw,4rem) clamp(1.2rem,4vw,3rem) clamp(2.4rem,5vw,4rem);
+  background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(201,162,74,.16),transparent 65%)}
+.hero .seal{width:min(62%,13rem);margin:0 auto}
+.hero h1{margin-top:1.8rem;font-size:clamp(2.8rem,8.5vw,6.2rem)}
+.hero p{margin:1.6rem auto 0;max-width:32rem;color:var(--dim);font-weight:300;font-size:1.15rem}
+.cta{margin-top:2.2rem;display:flex;gap:.9rem;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:3.1rem;padding:.6rem 1.9rem;border:1px solid var(--a1);font-weight:600;letter-spacing:.05em;text-decoration:none;transition:background-color .2s,color .2s}
+.btn.solid{background:var(--a1);color:var(--on-a1)}
+.btn.solid:hover{background:var(--a2);border-color:var(--a2)}
+.btn.ghost:hover{background:var(--a1);color:var(--on-a1)}
+
+section.s{padding:clamp(3.5rem,8vw,6.5rem) var(--pad)}
+section.s h2{font-size:clamp(2.4rem,5.6vw,4.2rem)}
+.lead{max-width:34rem;margin:0 auto;color:var(--dim);font-weight:300;font-size:1.12rem}
+.room{background:var(--bg-2)}
+.arches{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:clamp(.6rem,2vw,1.6rem);align-items:end;max-width:62rem;margin:2.8rem auto 0}
+.arches figure{overflow:hidden;border:1px solid var(--a1);border-radius:999px 999px 0 0;aspect-ratio:3/4.3;box-shadow:0 0 0 6px var(--bg-2),0 0 0 7px color-mix(in srgb,var(--a1) 45%,transparent)}
+.arches figure:nth-child(2){aspect-ratio:3/5.1}
+.arches img{width:100%;height:100%;object-fit:cover}
+
+.card{max-width:62rem;margin:2.8rem auto 0;padding:clamp(1.8rem,4vw,3.2rem) clamp(1.2rem,4vw,3.4rem);text-align:left}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(2rem,5vw,4.5rem)}
+.cols>div+div{border-left:1px solid color-mix(in srgb,var(--a1) 40%,transparent);padding-left:clamp(2rem,5vw,4.5rem);margin-left:calc(-1*clamp(2rem,5vw,4.5rem)/2)}
+.cat+.cat{margin-top:2.6rem}
+.cat h3{font-size:clamp(1.9rem,3vw,2.4rem);color:var(--a1);text-align:center}
+.cat .orn{margin:.7rem auto 1rem}
+.cat .orn::before,.cat .orn::after{width:3.2rem}
+.cat h4{font:600 .98rem var(--body);color:var(--a2);text-align:center;margin:1.3rem 0 .2rem;letter-spacing:.04em}
+.cat li{display:flex;align-items:baseline;gap:.6rem;padding:.38rem 0;line-height:1.35}
+.cat li::after{content:"";order:1;flex:1;border-bottom:1px dotted color-mix(in srgb,var(--ink) 30%,transparent);transform:translateY(-.25em);min-width:.5rem}
+.cat li span:last-child{order:2;font-weight:600;color:var(--a1);font-variant-numeric:tabular-nums}
+.cat li.add{color:var(--dim);font-size:.95rem}
+.cat li.add span:last-child{color:var(--dim);font-weight:400}
+.shake{text-align:center}
+.shake .price{font:400 2.6rem/1 var(--display);color:var(--a1);-webkit-text-stroke:.6px currentColor}
+.shake p{color:var(--dim);margin-top:.5rem}
+.note{max-width:44rem;margin:2.2rem auto 0;color:var(--dim);font-weight:300}
+
+.visit{background:var(--bg-2)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;max-width:58rem;margin:2.6rem auto 0}
+.facts h3{font-size:1.7rem;color:var(--a1)}
+.facts p{margin-top:.5rem;color:var(--dim)}
+.tbc{border-bottom:1px dashed var(--line)}
+.rules{max-width:40rem;margin:2.6rem auto 0;padding-top:1.6rem;border-top:1px solid color-mix(in srgb,var(--a1) 40%,transparent)}
+.foot{padding:2.2rem var(--pad) 3rem;color:var(--dim);font-size:.92rem}
+.foot .mk{font-size:1.6rem;color:var(--ink)}
+
+@media (max-width:860px){
+  .cols{grid-template-columns:1fr}
+  .cols>div+div{border-left:0;padding-left:0;margin-left:0;margin-top:2.6rem;padding-top:2.4rem;border-top:1px solid color-mix(in srgb,var(--a1) 40%,transparent)}
+  .facts{grid-template-columns:1fr}
+}
+@media (max-width:520px){.hdr nav a.opt{display:none}.mk{font-size:1.75rem}.hdr nav a{padding:.7rem .9rem}.hdr nav a:not(:last-child)::after{right:-3px}.arches figure{box-shadow:none}}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <a class="mk" href="#top" id="mk" aria-label="Amnesia XXX"></a>
+  <nav aria-label="Main"><a class="opt" href="#room">The room</a><a href="#menu">Drinks &amp; bites</a><a href="#visit">Visit</a><a class="age" href="#visit">18+</a></nav>
+</header>
+
+<main id="top">
+  <section class="hero swirl">
+    <div class="frame">
+      <i class="c a"></i><i class="c b"></i><i class="c c"></i><i class="c d"></i>
+      <div class="seal" id="seal"></div>
+      <h1>Come in.<br>Lose track of time.</h1>
+      <p>A coffeeshop in Amsterdam with a gold-tiled bar, deep seats, fresh coffee and homemade lemonades.</p>
+      <div class="cta"><a class="btn solid" href="#menu">Drinks &amp; bites</a><a class="btn ghost" href="#visit">Visit us</a></div>
+    </div>
+  </section>
+
+  <section class="s room" id="room">
+    <h2>A lounge made for staying</h2>
+    <div class="orn"><i></i></div>
+    <p class="lead">Swirling wallpaper, a gold mosaic wall behind the bar and banquettes you sink into. Take a stool at the counter, or settle in at a table with friends.</p>
+    <div class="arches">
+      <figure><img src="assets/lounge.jpg" alt="The lounge with banquettes and swirling wallpaper" width="1282" height="985" loading="lazy" style="object-position:28% 50%"></figure>
+      <figure><img src="assets/bar-portrait.jpg" alt="The bar front with the lit XXX" width="1123" height="2000" loading="lazy" style="object-position:40% 58%"></figure>
+      <figure><img src="assets/counter.jpg" alt="The counter and menu screen" width="924" height="1260" loading="lazy" style="object-position:55% 40%"></figure>
+    </div>
+  </section>
+
+  <section class="s menu" id="menu">
+    <h2>Drinks &amp; bites</h2>
+    <div class="orn"><i></i></div>
+    <p class="lead">Coffee, cold drinks and toasted sandwiches. Prices in euros.</p>
+    <div class="card frame">
+      <i class="c a"></i><i class="c b"></i><i class="c c"></i><i class="c d"></i>
+      <div class="cols"><div id="colL"></div><div id="colR"></div></div>
+    </div>
+    <p class="note">The full shop menu is on the screens behind the counter. Entry from 18.</p>
+  </section>
+
+  <section class="s visit" id="visit">
+    <h2>Visit Amnesia</h2>
+    <div class="orn"><i></i></div>
+    <div class="facts">
+      <div><h3>Address</h3><p><span class="tbc">Street and number to be added, Amsterdam</span></p></div>
+      <div><h3>Hours</h3><p><span class="tbc">Opening hours to be added</span></p></div>
+      <div><h3>Instagram</h3><p><span class="tbc">Handle to be added</span></p></div>
+    </div>
+    <p class="rules">Entry from 18. Please bring a valid ID.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="orn"><i></i></div>
+  <a class="mk" href="#top" id="mk2" aria-label="Amnesia XXX, back to top"></a>
+  <p style="margin-top:.8rem">Coffeeshop in Amsterdam. Design concept for review.</p>
+</footer>
+
+<script src="common.js"></script>
+<script>
+document.getElementById('mk').innerHTML = WORDMARK();
+document.getElementById('mk2').innerHTML = WORDMARK();
+document.getElementById('seal').innerHTML = BADGE();
+
+function cat(k){
+  var m = MENU[k], body = '';
+  if (k === 'shakes') {
+    body = '<div class="shake"><p class="price">'+fmt(m.price)+'</p><p>'+m.flavours.join(', ')+'.</p><p>Add whipped cream for '+fmt(m.add)+'.</p></div>';
+  } else {
+    m.groups.forEach(function(g){
+      if (g.h) body += '<h4>'+g.h+'</h4>';
+      body += '<ul>' + rowsHTML(g.items, function(n,p,c){ return '<li class="'+(c||'')+'"><span>'+n+'</span><span>'+fmt(p)+'</span></li>'; }) + '</ul>';
+    });
+  }
+  return '<div class="cat"><h3>'+m.title+'</h3><div class="orn"><i></i></div>'+body+'</div>';
+}
+document.getElementById('colL').innerHTML = cat('coffee') + cat('lemon') + cat('shakes');
+document.getElementById('colR').innerHTML = cat('soft') + cat('snacks');
+</script>
+</body>
+</html>
